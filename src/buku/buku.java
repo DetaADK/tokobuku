@@ -1,0 +1,864 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package buku;
+import java.sql.Connection;
+import java.sql.Statement;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import javax.swing.table.DefaultTableModel;
+import koneksi.koneksi;
+import javax.swing.JOptionPane;
+/**
+
+/**
+ *
+ * @author karnavarodeta
+ */
+public class buku extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(buku.class.getName());
+
+    /**
+     * Creates new form buku
+     */
+    public buku() {
+        initComponents();
+        tampilData();
+        loadSupplier();
+    }
+    
+    private void loadSupplier() {
+
+        try {
+
+            cmbsup.removeAllItems();
+
+            String sql =
+                    "SELECT id_supplier,nama FROM supplier";
+
+            Connection conn = koneksi.getKoneksi();
+            Statement st = conn.createStatement();
+
+            ResultSet rs = st.executeQuery(sql);
+
+            while (rs.next()) {
+
+                cmbsup.addItem(
+                        rs.getString("id_supplier")
+                        + " - "
+                        + rs.getString("nama")
+                );
+
+            }
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(this,
+                    e.getMessage());
+
+        }
+    }
+    
+    private void tampilData() {
+
+        DefaultTableModel model =
+                new DefaultTableModel();
+
+        model.addColumn("ID Buku");
+        model.addColumn("Judul");
+        model.addColumn("Pengarang");
+        model.addColumn("Penerbit");
+        model.addColumn("Kategori");
+        model.addColumn("Harga");
+        model.addColumn("Stok");
+        model.addColumn("Supplier");
+
+        try {
+
+            String sql =
+                    "SELECT * FROM buku";
+
+            Connection conn =
+                    koneksi.getKoneksi();
+
+            Statement st =
+                    conn.createStatement();
+
+            ResultSet rs =
+                    st.executeQuery(sql);
+
+            while (rs.next()) {
+
+                model.addRow(new Object[]{
+                    rs.getString("id_buku"),
+                    rs.getString("judul"),
+                    rs.getString("pengarang"),
+                    rs.getString("penerbit"),
+                    rs.getString("kategori"),
+                    rs.getDouble("harga"),
+                    rs.getInt("stok"),
+                    rs.getString("id_supplier")
+                });
+
+            }
+
+            tbl1.setModel(model);
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(this,
+                    e.getMessage());
+
+        }
+
+    }
+    
+    private void kosongkanForm() {
+
+        idbuku.setText("");
+        judul.setText("");
+        pengarang.setText("");
+        penerbit    .setText("");
+        hrg.setText("");
+        stk.setText("");
+        cri.setText("");
+
+        cmbkat.setSelectedIndex(0);
+
+        idbuku.requestFocus();
+    }
+    
+    private void cariData() {
+
+        DefaultTableModel model =
+                new DefaultTableModel();
+
+        model.addColumn("ID Buku");
+        model.addColumn("Judul");
+        model.addColumn("Pengarang");
+        model.addColumn("Penerbit");
+        model.addColumn("Kategori");
+        model.addColumn("Harga");
+        model.addColumn("Stok");
+        model.addColumn("Supplier");
+
+        try {
+
+            String sql =
+                    "SELECT * FROM buku "
+                    + "WHERE judul LIKE ?";
+
+            Connection conn =
+                    koneksi.getKoneksi();
+
+            PreparedStatement pst =
+                    conn.prepareStatement(sql);
+
+            pst.setString(1,
+                    "%" + txtcr1.getText() + "%");
+
+            ResultSet rs =
+                    pst.executeQuery();
+
+            while (rs.next()) {
+
+                model.addRow(new Object[]{
+                    rs.getString("id_buku"),
+                    rs.getString("judul"),
+                    rs.getString("pengarang"),
+                    rs.getString("penerbit"),
+                    rs.getString("kategori"),
+                    rs.getDouble("harga"),
+                    rs.getInt("stok"),
+                    rs.getString("id_supplier")
+                });
+
+            }
+
+            tbl1.setModel(model);
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(this,
+                    e.getMessage());
+
+        }
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        txtcr = new javax.swing.JTextField();
+        smpn = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        almt = new javax.swing.JTextArea();
+        jLabel3 = new javax.swing.JLabel();
+        updt = new javax.swing.JButton();
+        brsh = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        cri = new javax.swing.JButton();
+        id = new javax.swing.JTextField();
+        jTextField2 = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        nama = new javax.swing.JTextField();
+        hps = new javax.swing.JButton();
+        jLabel8 = new javax.swing.JLabel();
+        tlp = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        email = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tbl = new javax.swing.JTable();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        txtcr1 = new javax.swing.JTextField();
+        smpn1 = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel();
+        updt1 = new javax.swing.JButton();
+        brsh1 = new javax.swing.JButton();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jTextField3 = new javax.swing.JTextField();
+        cri1 = new javax.swing.JButton();
+        idbuku = new javax.swing.JTextField();
+        hrg = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        judul = new javax.swing.JTextField();
+        hps1 = new javax.swing.JButton();
+        jLabel14 = new javax.swing.JLabel();
+        penerbit = new javax.swing.JTextField();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        tbl1 = new javax.swing.JTable();
+        jLabel18 = new javax.swing.JLabel();
+        stk = new javax.swing.JTextField();
+        pengarang = new javax.swing.JTextField();
+        cmbsup = new javax.swing.JComboBox<>();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        cmbkat = new javax.swing.JComboBox<>();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+
+        smpn.setText("simpan");
+        smpn.addActionListener(this::smpnActionPerformed);
+
+        almt.setColumns(20);
+        almt.setRows(5);
+        jScrollPane2.setViewportView(almt);
+
+        jLabel3.setText("Nama");
+
+        updt.setText("update");
+        updt.addActionListener(this::updtActionPerformed);
+
+        brsh.setText("Bersihkan");
+        brsh.addActionListener(this::brshActionPerformed);
+
+        jLabel4.setText("Alamat");
+
+        jLabel2.setText("ID Member");
+
+        jTextField1.setEditable(false);
+
+        cri.setText("cari");
+        cri.addActionListener(this::criActionPerformed);
+
+        id.addActionListener(this::idActionPerformed);
+
+        jTextField2.setEditable(false);
+
+        jLabel5.setText("Telepon");
+
+        nama.addActionListener(this::namaActionPerformed);
+
+        hps.setText("hapus");
+        hps.addActionListener(this::hpsActionPerformed);
+
+        jLabel8.setText("Tanggal");
+
+        tlp.addActionListener(this::tlpActionPerformed);
+
+        jLabel9.setText("Poin");
+
+        jLabel6.setText("Email");
+
+        jLabel7.setText("Cari Member");
+
+        tbl.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tbl.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblMouseClicked(evt);
+            }
+        });
+        tbl.addVetoableChangeListener(this::tblVetoableChange);
+        jScrollPane1.setViewportView(tbl);
+
+        jLabel1.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jLabel1.setText("Data Supplier");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        smpn1.setText("simpan");
+        smpn1.addActionListener(this::smpn1ActionPerformed);
+
+        jLabel10.setText("Judul Buku");
+
+        updt1.setText("update");
+        updt1.addActionListener(this::updt1ActionPerformed);
+
+        brsh1.setText("Bersihkan");
+        brsh1.addActionListener(this::brsh1ActionPerformed);
+
+        jLabel11.setText("Pengarang");
+
+        jLabel12.setText("ID Buku");
+
+        cri1.setText("cari");
+        cri1.addActionListener(this::cri1ActionPerformed);
+
+        idbuku.addActionListener(this::idbukuActionPerformed);
+
+        jLabel13.setText("Penerbit");
+
+        judul.addActionListener(this::judulActionPerformed);
+
+        hps1.setText("hapus");
+        hps1.addActionListener(this::hps1ActionPerformed);
+
+        jLabel14.setText("Tahun Terbit");
+
+        penerbit.addActionListener(this::penerbitActionPerformed);
+
+        jLabel15.setText("Harga");
+
+        jLabel16.setText("Kategori");
+
+        jLabel17.setText("Cari Member");
+
+        tbl1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tbl1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbl1MouseClicked(evt);
+            }
+        });
+        tbl1.addVetoableChangeListener(this::tbl1VetoableChange);
+        jScrollPane4.setViewportView(tbl1);
+
+        jLabel18.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jLabel18.setText("Data Supplier");
+
+        jLabel19.setText("Stok");
+
+        jLabel20.setText("Supplier");
+
+        cmbkat.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Novel", "Komik", "Teknologi", "Pendidikan", "Agama", "Sejarah" }));
+
+        jMenu1.setText("Kembali");
+
+        jMenuItem1.setText("Kembali ke Menu");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
+        jMenu1.add(jMenuItem1);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(90, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGap(142, 142, 142)
+                        .addComponent(jLabel18))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(jLabel17)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtcr1, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cri1, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(smpn1, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(31, 31, 31)
+                                .addComponent(updt1, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(hps1, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(brsh1, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel12)
+                                .addComponent(jLabel10)
+                                .addComponent(jLabel11)
+                                .addComponent(jLabel13)
+                                .addComponent(jLabel16)
+                                .addComponent(jLabel14)
+                                .addComponent(jLabel15)
+                                .addComponent(jLabel19)
+                                .addComponent(jLabel20))
+                            .addGap(107, 107, 107)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(cmbsup, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(hrg)
+                                .addComponent(judul)
+                                .addComponent(idbuku)
+                                .addComponent(penerbit)
+                                .addComponent(jTextField3, javax.swing.GroupLayout.DEFAULT_SIZE, 274, Short.MAX_VALUE)
+                                .addComponent(pengarang)
+                                .addComponent(stk)
+                                .addComponent(cmbkat, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                .addGap(77, 77, 77))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jLabel18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(28, 28, 28)
+                        .addComponent(jLabel12)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel10)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel11))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(idbuku, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(judul, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(pengarang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(penerbit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel16)
+                            .addComponent(cmbkat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(1, 1, 1)
+                        .addComponent(jLabel13)))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel14))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(hrg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel15))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(stk, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel19))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbsup, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel20))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 8, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(updt1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(hps1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(brsh1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(smpn1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(35, 35, 35)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cri1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel17)
+                    .addComponent(txtcr1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(30, 30, 30)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(23, 23, 23))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void smpnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_smpnActionPerformed
+
+    }//GEN-LAST:event_smpnActionPerformed
+
+    private void updtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updtActionPerformed
+        
+    }//GEN-LAST:event_updtActionPerformed
+
+    private void brshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_brshActionPerformed
+
+    }//GEN-LAST:event_brshActionPerformed
+
+    private void criActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criActionPerformed
+        cariData();
+    }//GEN-LAST:event_criActionPerformed
+
+    private void idActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_idActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_idActionPerformed
+
+    private void namaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_namaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_namaActionPerformed
+
+    private void hpsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hpsActionPerformed
+
+    }//GEN-LAST:event_hpsActionPerformed
+
+    private void tlpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tlpActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tlpActionPerformed
+
+    private void tblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblMouseClicked
+
+    }//GEN-LAST:event_tblMouseClicked
+
+    private void tblVetoableChange(java.beans.PropertyChangeEvent evt)throws java.beans.PropertyVetoException {//GEN-FIRST:event_tblVetoableChange
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tblVetoableChange
+
+    private void smpn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_smpn1ActionPerformed
+        try {
+
+            String supplier =
+                    cmbsup.getSelectedItem().toString();
+
+            String idSupplier =
+                    supplier.split(" - ")[0];
+
+            String sql =
+                    "INSERT INTO buku "
+                    + "(id_buku,judul,pengarang,"
+                    + "penerbit,kategori,harga,"
+                    + "stok,id_supplier) "
+                    + "VALUES (?,?,?,?,?,?,?,?)";
+
+            Connection conn =
+                    koneksi.getKoneksi();
+
+            PreparedStatement pst =
+                    conn.prepareStatement(sql);
+
+            pst.setString(1,
+                    idbuku.getText());
+
+            pst.setString(2,
+                    judul.getText());
+
+            pst.setString(3,
+                    pengarang.getText());
+
+            pst.setString(4,
+                    penerbit.getText());
+
+            pst.setString(5,
+                    cmbkat.getSelectedItem().toString());
+
+            pst.setDouble(6,
+                    Double.parseDouble(
+                            hrg.getText()));
+
+            pst.setInt(7,
+                    Integer.parseInt(
+                            stk.getText()));
+
+            pst.setString(8,
+                    idSupplier);
+
+            pst.executeUpdate();
+
+            JOptionPane.showMessageDialog(this,
+                    "Data berhasil disimpan");
+
+            tampilData();
+            kosongkanForm();
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(this,
+                    e.getMessage());
+
+        }
+    }//GEN-LAST:event_smpn1ActionPerformed
+
+    private void updt1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updt1ActionPerformed
+        try {
+
+            String supplier =
+                    cmbsup.getSelectedItem().toString();
+
+            String idSupplier =
+                    supplier.split(" - ")[0];
+
+            String sql =
+                    "UPDATE buku SET "
+                    + "judul=?,"
+                    + "pengarang=?,"
+                    + "penerbit=?,"
+                    + "kategori=?,"
+                    + "harga=?,"
+                    + "stok=?,"
+                    + "id_supplier=? "
+                    + "WHERE id_buku=?";
+
+            Connection conn =
+                    koneksi.getKoneksi();
+
+            PreparedStatement pst =
+                    conn.prepareStatement(sql);
+
+            pst.setString(1, judul.getText());
+            pst.setString(2, pengarang.getText());
+            pst.setString(3, penerbit.getText());
+            pst.setString(4,
+                    cmbkat.getSelectedItem().toString());
+
+            pst.setDouble(5,
+                    Double.parseDouble(hrg.getText()));
+
+            pst.setInt(6,
+                    Integer.parseInt(stk.getText()));
+
+            pst.setString(7, idSupplier);
+
+            pst.setString(8,
+                    idbuku.getText());
+
+            pst.executeUpdate();
+
+            JOptionPane.showMessageDialog(this,
+                    "Data berhasil diubah");
+
+            tampilData();
+            kosongkanForm();
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(this,
+                    e.getMessage());
+
+        }
+    }//GEN-LAST:event_updt1ActionPerformed
+
+    private void brsh1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_brsh1ActionPerformed
+
+    }//GEN-LAST:event_brsh1ActionPerformed
+
+    private void cri1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cri1ActionPerformed
+
+    }//GEN-LAST:event_cri1ActionPerformed
+
+    private void idbukuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_idbukuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_idbukuActionPerformed
+
+    private void judulActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_judulActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_judulActionPerformed
+
+    private void hps1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hps1ActionPerformed
+        try {
+
+            String sql =
+                    "DELETE FROM buku "
+                    + "WHERE id_buku=?";
+
+            Connection conn =
+                    koneksi.getKoneksi();
+
+            PreparedStatement pst =
+                    conn.prepareStatement(sql);
+
+            pst.setString(1,
+                    idbuku.getText());
+
+            pst.executeUpdate();
+
+            JOptionPane.showMessageDialog(this,
+                    "Data berhasil dihapus");
+
+            tampilData();
+            kosongkanForm();
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(this,
+                    e.getMessage());
+
+        }
+    }//GEN-LAST:event_hps1ActionPerformed
+
+    private void penerbitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_penerbitActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_penerbitActionPerformed
+
+    private void tbl1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbl1MouseClicked
+        int baris =
+                tbl1.getSelectedRow();
+
+        idbuku.setText(
+                tbl1.getValueAt(baris, 0).toString());
+
+        judul.setText(
+                tbl1.getValueAt(baris, 1).toString());
+
+        pengarang.setText(
+                tbl1.getValueAt(baris, 2).toString());
+
+        penerbit.setText(
+                tbl1.getValueAt(baris, 3).toString());
+
+        cmbkat.setSelectedItem(
+                tbl1.getValueAt(baris, 4).toString());
+
+        hrg.setText(
+                tbl1.getValueAt(baris, 5).toString());
+
+        stk.setText(
+                tbl1.getValueAt(baris, 6).toString());
+    }//GEN-LAST:event_tbl1MouseClicked
+
+    private void tbl1VetoableChange(java.beans.PropertyChangeEvent evt)throws java.beans.PropertyVetoException {//GEN-FIRST:event_tbl1VetoableChange
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tbl1VetoableChange
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        ta.Menu halamanMenu = new ta.Menu();
+        halamanMenu.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new buku().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextArea almt;
+    private javax.swing.JButton brsh;
+    private javax.swing.JButton brsh1;
+    private javax.swing.JComboBox<String> cmbkat;
+    private javax.swing.JComboBox<String> cmbsup;
+    private javax.swing.JButton cri;
+    private javax.swing.JButton cri1;
+    private javax.swing.JTextField email;
+    private javax.swing.JButton hps;
+    private javax.swing.JButton hps1;
+    private javax.swing.JTextField hrg;
+    private javax.swing.JTextField id;
+    private javax.swing.JTextField idbuku;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextField2;
+    private javax.swing.JTextField jTextField3;
+    private javax.swing.JTextField judul;
+    private javax.swing.JTextField nama;
+    private javax.swing.JTextField penerbit;
+    private javax.swing.JTextField pengarang;
+    private javax.swing.JButton smpn;
+    private javax.swing.JButton smpn1;
+    private javax.swing.JTextField stk;
+    private javax.swing.JTable tbl;
+    private javax.swing.JTable tbl1;
+    private javax.swing.JTextField tlp;
+    private javax.swing.JTextField txtcr;
+    private javax.swing.JTextField txtcr1;
+    private javax.swing.JButton updt;
+    private javax.swing.JButton updt1;
+    // End of variables declaration//GEN-END:variables
+}
